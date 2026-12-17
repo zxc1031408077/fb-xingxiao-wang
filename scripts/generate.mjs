@@ -19,7 +19,7 @@ const SAFETY = 'She is a fictional adult in her mid-20s and does not resemble an
 const LEO_RAW = (process.env.LEO_API_URL || '').trim();
 // 容許存成結尾有斜線或 /v1 的網址
 const LEO_BASE = LEO_RAW.replace(/\/+$/, '').replace(/\/v1$/i, '');
-const LEO_KEY = process.env.LEO_PROXY_API_KEY;
+const LEO_KEY = (process.env.LEO_PROXY_API_KEY || '').trim().replace(/^(X-API-Key:|Bearer)\s*/i, '');
 const FB_TOKEN = process.env.FB_PAGE_TOKEN;
 const FB_VER = process.env.FB_GRAPH_VERSION || 'v22.0';
 
