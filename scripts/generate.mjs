@@ -16,12 +16,14 @@ const inp = { ...process.env, ...Object.fromEntries(Object.entries(ev.inputs ?? 
 const { JOB, ITEM_ID, IMAGE_URL, REGEN = '', CHARACTER = '' } = inp;
 const PREVIEW = String(inp.PREVIEW ?? '') === 'true' || inp.PREVIEW === '1';
 const SAFETY = 'She is a fictional adult in her mid-20s and does not resemble any real person or celebrity. Tasteful and fully clothed.';
-const LEO_BASE = process.env.LEO_API_URL;
+const LEO_RAW = (process.env.LEO_API_URL || '').trim();
+// 容許存成結尾有斜線或 /v1 的網址
+const LEO_BASE = LEO_RAW.replace(/\/+$/, '').replace(/\/v1$/i, '');
 const LEO_KEY = process.env.LEO_PROXY_API_KEY;
 const FB_TOKEN = process.env.FB_PAGE_TOKEN;
 const FB_VER = process.env.FB_GRAPH_VERSION || 'v22.0';
 
-const scrub = (s) => [LEO_KEY, FB_TOKEN, LEO_BASE, process.env.SHOPEE_APP_ID, process.env.SHOPEE_SECRET]
+const scrub = (s) => [LEO_KEY, FB_TOKEN, LEO_RAW, LEO_BASE, process.env.SHOPEE_APP_ID, process.env.SHOPEE_SECRET]
   .filter(Boolean).reduce((t, k) => t.split(k).join('***'), String(s)).slice(0, 300);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const cfg = JSON.parse(await readFile(new URL('../config/jobs.json', import.meta.url), 'utf8'));
