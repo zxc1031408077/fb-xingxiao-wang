@@ -1,0 +1,38 @@
+# 檢查 FB 權杖（只讀，不發文）＋挑蝦皮商品，結果加密存到 data 分支
+name: 檢查權杖與挑商品
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/check-and-pick.yml'
+      - 'scripts/check-fb.mjs'
+      - 'scripts/pick-products.mjs'
+      - 'src/shopee.mjs'
+      - 'config/products.json'
+permissions:
+  contents: write
+concurrency:
+  group: check-and-pick
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 檢查 FB 粉專權杖
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: node scripts/check-fb.mjs
+      - name: 挑蝦皮商品
+        env:
+          SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+          SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
+        run: node scripts/pick-products.mjs
+      - name: 加密結果存到 data 分支
+        if: always()
+        run: bash tools/push-data.sh

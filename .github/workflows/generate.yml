@@ -1,0 +1,54 @@
+# 生成一支影片。預設是「預覽」：只把影片和截圖加密存到 data 分支，不碰 FB。
+# 關掉預覽時才會存成 FB 粉專草稿（仍不公開）。只會手動觸發。
+name: 生成影片
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: 'config/jobs.json 裡的工作名稱，例如 yoga-pants'
+        required: true
+      item_id:
+        description: '蝦皮商品編號'
+        required: true
+      preview:
+        description: '只預覽、不存 FB 草稿'
+        type: boolean
+        default: true
+      image_url:
+        description: '首幀圖片網址（選填）'
+        required: false
+        default: ''
+      regen:
+        description: '填任意字會重新生成一支新的（會再用一次額度）'
+        required: false
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: generate
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 生成影片
+        env:
+          LEO_API_URL: ${{ secrets.LEO_API_URL }}
+          LEO_PROXY_API_KEY: ${{ secrets.LEO_PROXY_API_KEY }}
+          SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+          SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          JOB: ${{ inputs.job }}
+          ITEM_ID: ${{ inputs.item_id }}
+          IMAGE_URL: ${{ inputs.image_url }}
+          REGEN: ${{ inputs.regen }}
+          PREVIEW: ${{ inputs.preview && '1' || '' }}
+        run: node scripts/generate.mjs
+      - name: 加密結果存到 data 分支
+        if: always()
+        run: bash tools/push-data.sh

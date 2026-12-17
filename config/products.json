@@ -1,0 +1,16 @@
+{
+  "subId": "fb",
+  "minRating": 4.7,
+  "minSales": 100,
+  "candidatesPerCategory": 5,
+  "rule": "分潤高、轉換率高：先排除評分 4.7 以下或銷量 100 件以下，再用「每單預估分潤 × log10(銷量)」排序。銷量和評分是轉換率的替代指標，API 沒有真正的轉換率。",
+  "searches": [
+    { "sortType": 2, "pages": 2 },
+    { "sortType": 5, "pages": 1 }
+  ],
+  "categories": [
+    { "key": "yoga-pants", "name": "瑜珈褲", "keyword": "瑜珈褲" },
+    { "key": "dress", "name": "洋裝", "keyword": "洋裝" },
+    { "key": "sneakers", "name": "老爹鞋", "keyword": "老爹鞋" }
+  ]
+}
