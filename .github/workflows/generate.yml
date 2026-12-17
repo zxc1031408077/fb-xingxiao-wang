@@ -18,6 +18,10 @@ on:
         description: '首幀圖片網址（選填）'
         required: false
         default: ''
+      character:
+        description: '人物提示詞（選填，不會印在紀錄裡）'
+        required: false
+        default: ''
       regen:
         description: '填任意字會重新生成一支新的（會再用一次額度）'
         required: false
@@ -43,11 +47,6 @@ jobs:
           SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
           SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
-          JOB: ${{ inputs.job }}
-          ITEM_ID: ${{ inputs.item_id }}
-          IMAGE_URL: ${{ inputs.image_url }}
-          REGEN: ${{ inputs.regen }}
-          PREVIEW: ${{ inputs.preview && '1' || '' }}
         run: node scripts/generate.mjs
       - name: 加密結果存到 data 分支
         if: always()
