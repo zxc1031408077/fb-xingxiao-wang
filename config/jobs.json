@@ -7,11 +7,11 @@
     "aspect_ratio": "9:16"
   },
   "character": "A fictional adult East Asian woman in her mid-20s, friendly smile, shoulder-length dark brown hair, natural makeup, slim athletic build. She does not resemble any real person or celebrity. Bright, cheerful, wholesome vibe, tasteful and fully clothed.",
-  "rules": "Vertical 9:16 video. Full body or medium shots at eye level, no low angles, no close-ups of the body other than the product. Non-suggestive, family-friendly dancing. No on-screen text, no subtitles, no logos, no watermark.",
+  "rules": "Vertical 9:16 video. Full body shots at eye level for the whole video, her face always visible, camera never moves closer to or focuses on any part of her body, no low angles. Non-suggestive, family-friendly dancing. No on-screen text, no subtitles, no logos, no watermark.",
   "jobs": [
     {
       "key": "yoga-pants",
-      "scene": "She wears black high-waisted sculpting yoga leggings with a matching black sports bra under an open cream cardigan and white sneakers, in a bright modern home gym. 0-5s: cheerful step-and-clap dance, full body, static camera. 5-10s: a squat, side step and hip sway while the camera slowly moves in from the side to show the smooth high waistband and shaping fit of the leggings. 10-15s: she spins once, faces the camera, smiles, gives a thumbs up and points down.",
+      "scene": "She wears black high-waisted sculpting yoga leggings with a matching black sports bra under an open cream cardigan and white sneakers, in a bright modern living room. 0-5s: cheerful step-and-clap dance, full body, static camera. 5-10s: a light side step and arm-swing dance, still full body from head to feet, camera stays at chest height and at the same distance, her face always in frame. 10-15s: she spins once, faces the camera, smiles, gives a thumbs up and points down.",
       "post": "跳舞深蹲都不會往下滑的美型瑜珈褲 🖤\n高腰包覆、彈力支撐，運動或日常穿都好看\n👉 價格：{price} 元起（以蝦皮賣場當下為準）\n👉 商品連結：{link}\n\n#瑜珈褲 #運動穿搭 #蝦皮好物\n📌 本影片人物為 AI 生成，非真人。\n📌 本文含蝦皮分潤連結，透過連結購買我會獲得分潤，你的價格不變。"
     },
     {
