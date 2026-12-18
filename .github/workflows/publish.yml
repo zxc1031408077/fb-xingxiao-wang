@@ -14,6 +14,10 @@ on:
       post_text:
         description: '確認過的完整文案（不會印在紀錄裡）'
         required: true
+      schedule_at:
+        description: '排定發文時間（ISO 格式，例 2026-12-18T20:00:00+08:00）；留空就馬上發'
+        required: false
+        default: ''
       page_id:
         description: '粉專編號（權杖管理多個粉專時才需要）'
         required: false

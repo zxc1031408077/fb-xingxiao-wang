@@ -5,7 +5,7 @@ import { seal } from '../src/seal.mjs';
 import { resolvePage } from '../src/fb.mjs';
 
 const ev = process.env.GITHUB_EVENT_PATH ? JSON.parse(await readFile(process.env.GITHUB_EVENT_PATH, 'utf8')) : {};
-const { video_url: VIDEO_URL = '', post_text: POST_TEXT, page_id: PAGE_ID = '', video_id: EDIT_ID = '' } = ev.inputs ?? {};
+const { video_url: VIDEO_URL = '', post_text: POST_TEXT, page_id: PAGE_ID = '', video_id: EDIT_ID = '', schedule_at: SCHEDULE_AT = '' } = ev.inputs ?? {};
 const TOKEN = (process.env.FB_PAGE_TOKEN || '').trim();
 const VER = process.env.FB_GRAPH_VERSION || 'v22.0';
 const scrub = (s) => String(s).split(TOKEN || '\u0000').join('***').slice(0, 300);
@@ -29,6 +29,13 @@ try {
     console.log('edited');
   } else {
   const form = new URLSearchParams({ file_url: VIDEO_URL, description: POST_TEXT, published: 'true', access_token: page.token });
+  if (SCHEDULE_AT) {
+    // 排定時發文：粉專會在這個時間自動公開
+    const t = Math.floor(new Date(SCHEDULE_AT).getTime() / 1000);
+    if (!Number.isFinite(t) || t < Date.now() / 1000 + 600) throw new Error('schedule_at must be 10+ min ahead');
+    form.set('published', 'false'); form.set('scheduled_publish_time', String(t));
+    out.scheduledFor = new Date(t * 1000).toISOString();
+  }
   const up = await (await fetch(`https://graph-video.facebook.com/${VER}/${me.id}/videos`, { method: 'POST', body: form })).json();
   if (up.error) throw new Error(`FB upload: ${scrub(up.error.message)}`);
   out.fbVideoId = up.id;
@@ -36,7 +43,7 @@ try {
   }
 } catch (e) {
   out.error = scrub(e.message);
-  const code = (e.message.match(/FB token|FB upload|FB edit|missing [a-zA-Z_]+|https/g) || []).join(' ');
+  const code = (e.message.match(/FB token|FB upload|FB edit|missing [a-zA-Z_]+|https|schedule_at/g) || []).join(' ');
   console.log(`failed: ${code || 'see encrypted result'}`);
   process.exitCode = 1;
 }
