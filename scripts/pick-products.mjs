@@ -26,6 +26,16 @@ for (const cat of cfg.categories) {
     }
     entry.scanned = seen.size;
     const shopCount = new Map();
+    const fails = { rating: 0, sales: 0, rate: 0, commission: 0, price: 0 };
+    for (const n of seen.values()) {
+      const price = Number(n.priceMin ?? n.price ?? 0), rate = Number(n.commissionRate ?? 0);
+      if (Number(n.ratingStar ?? 0) < cfg.minRating) fails.rating++;
+      if (Number(n.sales ?? 0) < cfg.minSales) fails.sales++;
+      if (rate < (cfg.minRate ?? 0)) fails.rate++;
+      if (price * rate < (cfg.minCommission ?? 0)) fails.commission++;
+      if (price < (cfg.priceMin ?? 0) || price > (cfg.priceMax ?? Infinity)) fails.price++;
+    }
+    entry.fails = fails;
     const ranked = [...seen.values()]
       .map((n) => {
         const price = Number(n.priceMin ?? n.price ?? 0);
@@ -37,7 +47,7 @@ for (const cat of cfg.categories) {
         const ratingW = 1 + Math.max(0, rating - 4.8) * 2;            // 4.8→1.0, 5.0→1.4
         const discW = 1 + Math.min(disc, 60) / 200;                  // 有折扣比較好下手
         const priceW = price <= 1000 ? 1.15 : 1;                     // 千元內衝動價
-        const score = commission * Math.log10(Math.max(sales, 1)) * ratingW * discW * priceW;
+        const score = commission * Math.log10(Math.max(sales, 1)) * ratingW * discW * priceW * (1 + rate * 5); // 偏重高分潤率
         return { n, price, rate, sales, rating, disc, commission, score };
       })
       .filter((x) => x.rating >= cfg.minRating && x.sales >= cfg.minSales && x.n.productLink
@@ -46,7 +56,27 @@ for (const cat of cfg.categories) {
       .sort((a, b) => b.score - a.score)
       .filter((x) => { const k = String(x.n.shopId ?? x.n.shopName); const c = shopCount.get(k) ?? 0; if (c >= (cfg.maxPerShop ?? 99)) return false; shopCount.set(k, c + 1); return true; })
       .slice(0, cfg.candidatesPerCategory);
+    // 同款比價：用商品名搜尋，標題很像的當同款；比最低價貴 15% 以上就換成那家（條件也要過）或刪掉
+    const bigrams = (t) => { const z = String(t).replace(/【[^】]*】|\[[^\]]*\]|[\s\p{P}\p{S}]/gu, '').toLowerCase(); const b = new Set(); for (let i = 0; i < z.length - 1; i++) b.add(z.slice(i, i + 2)); return b; };
+    const sim = (a, b) => { const A = bigrams(a), B = bigrams(b); let k = 0; for (const x of A) if (B.has(x)) k++; return k / Math.max(1, Math.min(A.size, B.size)); };
+    const checked = [];
     for (const x of ranked) {
+      const q = String(x.n.productName).replace(/【[^】]*】|\[[^\]]*\]/g, ' ').trim().slice(0, 24);
+      let same = [];
+      try { same = (await client.search(q, { page: 1, sortType: 2 })).filter((m) => String(m.itemId) !== String(x.n.itemId) && sim(m.productName, x.n.productName) >= 0.6); } catch {}
+      const priced = same.map((m) => ({ m, price: Number(m.priceMin ?? m.price ?? 0) })).filter((m) => m.price > 0);
+      const low = priced.sort((a, b) => a.price - b.price)[0];
+      x.sameCount = priced.length; x.sameLow = low ? low.price : null;
+      if (low && x.price > low.price * 1.15) {
+        const m = low.m, rate = Number(m.commissionRate ?? 0);
+        if (Number(m.ratingStar ?? 0) >= cfg.minRating && Number(m.sales ?? 0) >= cfg.minSales && rate >= (cfg.minRate ?? 0) && m.productLink) {
+          checked.push({ ...x, n: m, price: low.price, rate, sales: Number(m.sales ?? 0), rating: Number(m.ratingStar ?? 0), disc: Number(m.priceDiscountRate ?? 0), commission: Math.round(low.price * rate * 10) / 10, swappedFrom: x.price });
+        } // 否則刪掉：同款有更便宜的
+        continue;
+      }
+      checked.push(x);
+    }
+    for (const x of checked) {
       const n = x.n;
       entry.candidates.push({
         itemId: String(n.itemId),
@@ -58,6 +88,9 @@ for (const cat of cfg.categories) {
         sales: x.sales,
         rating: n.ratingStar ? Number(n.ratingStar) : null,
         discount: x.disc || null,
+        sameProductListings: x.sameCount ?? 0,
+        sameProductLowest: x.sameLow ?? null,
+        swappedFromPrice: x.swappedFrom ?? null,
         score: Math.round(x.score * 10) / 10,
         shopName: n.shopName ?? null,
         imageUrl: n.imageUrl ?? null,
