@@ -71,7 +71,7 @@ try {
   out.postText = job.post.replace('{price}', String(price)).replace('{link}', link);
 
   // 2. 建立影片任務（同樣內容用同一個冪等鍵，重跑不會重複生成）
-  const prompt = `${CHARACTER || cfg.character} ${SAFETY} ${job.scene} ${cfg.rules}`.slice(0, 2000);
+  const prompt = `${CHARACTER || cfg.character} ${SAFETY} ${job.scene} ${job.rules || cfg.rules}`.slice(0, 2000);
   const input = { prompt, duration: cfg.video.duration, resolution: cfg.video.resolution, quality: cfg.video.quality, aspect_ratio: cfg.video.aspect_ratio };
   let mode = 'text-to-video';
   if (IMAGE_URL) { input.image_url = IMAGE_URL; mode = 'image-to-video'; }

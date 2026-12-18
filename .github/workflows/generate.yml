@@ -33,7 +33,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: generate
+  group: generate-${{ inputs.job }}
   cancel-in-progress: false
 jobs:
   run:
