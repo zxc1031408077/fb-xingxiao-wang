@@ -4,8 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       video_url:
-        description: '影片網址（不會印在紀錄裡）'
-        required: true
+        description: '影片網址（不會印在紀錄裡）；改文案時留空'
+        required: false
+        default: ''
+      video_id:
+        description: '已發影片的編號：填了就只改它的文案'
+        required: false
+        default: ''
       post_text:
         description: '確認過的完整文案（不會印在紀錄裡）'
         required: true
