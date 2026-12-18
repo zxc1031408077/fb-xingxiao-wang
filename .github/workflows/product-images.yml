@@ -1,0 +1,27 @@
+# 下載商品主圖，加密存到 data 分支（只讀，不發文）
+name: 商品主圖
+on:
+  workflow_dispatch:
+    inputs:
+      item_ids:
+        description: '商品編號，逗號分隔（不會印在紀錄裡）'
+        required: true
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 下載主圖
+        env:
+          SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+          SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
+        run: node scripts/product-images.mjs
+      - name: 加密結果存到 data 分支
+        if: always()
+        run: bash tools/push-data.sh
