@@ -18,6 +18,10 @@ on:
         description: '首幀圖片網址（選填）'
         required: false
         default: ''
+      reference_url:
+        description: '人物參考圖網址（選填，讓每支影片都是同一個人）'
+        required: false
+        default: ''
       character:
         description: '人物提示詞（選填，不會印在紀錄裡）'
         required: false
