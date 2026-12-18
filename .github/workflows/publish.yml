@@ -1,0 +1,32 @@
+# 發文到 FB 粉專（公開）。只在使用者確認影片和完整文案後手動觸發。
+name: 發文到粉專
+on:
+  workflow_dispatch:
+    inputs:
+      video_url:
+        description: '影片網址（不會印在紀錄裡）'
+        required: true
+      post_text:
+        description: '確認過的完整文案（不會印在紀錄裡）'
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 發文
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: node scripts/publish.mjs
+      - name: 加密結果存到 data 分支
+        if: always()
+        run: bash tools/push-data.sh

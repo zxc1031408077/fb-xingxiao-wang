@@ -1,0 +1,32 @@
+// 把確認過的影片和文案發到 FB 粉專（公開）。只在使用者確認影片和完整文案後手動觸發。
+// 參數從事件檔讀（不印在公開紀錄）：video_url、post_text。
+import { readFile } from 'node:fs/promises';
+import { seal } from '../src/seal.mjs';
+
+const ev = process.env.GITHUB_EVENT_PATH ? JSON.parse(await readFile(process.env.GITHUB_EVENT_PATH, 'utf8')) : {};
+const { video_url: VIDEO_URL, post_text: POST_TEXT } = ev.inputs ?? {};
+const TOKEN = (process.env.FB_PAGE_TOKEN || '').trim();
+const VER = process.env.FB_GRAPH_VERSION || 'v22.0';
+const scrub = (s) => String(s).split(TOKEN || '\u0000').join('***').slice(0, 300);
+const out = { startedAt: new Date().toISOString() };
+
+try {
+  if (!TOKEN) throw new Error('missing FB_PAGE_TOKEN');
+  if (!/^https:\/\//.test(VIDEO_URL ?? '')) throw new Error('video_url must be https');
+  if (!POST_TEXT) throw new Error('missing post_text');
+  const me = await (await fetch(`https://graph.facebook.com/${VER}/me?fields=id,name&access_token=${encodeURIComponent(TOKEN)}`)).json();
+  if (me.error) throw new Error(`FB token: ${scrub(me.error.message)}`);
+  out.page = { id: me.id, name: me.name };
+  const form = new URLSearchParams({ file_url: VIDEO_URL, description: POST_TEXT, published: 'true', access_token: TOKEN });
+  const up = await (await fetch(`https://graph-video.facebook.com/${VER}/${me.id}/videos`, { method: 'POST', body: form })).json();
+  if (up.error) throw new Error(`FB upload: ${scrub(up.error.message)}`);
+  out.fbVideoId = up.id;
+  console.log('posted');
+} catch (e) {
+  out.error = scrub(e.message);
+  const code = (e.message.match(/FB token|FB upload|missing [a-zA-Z_]+|https/g) || []).join(' ');
+  console.log(`failed: ${code || 'see encrypted result'}`);
+  process.exitCode = 1;
+}
+out.finishedAt = new Date().toISOString();
+await seal('publish', out);
