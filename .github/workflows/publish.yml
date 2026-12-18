@@ -9,6 +9,10 @@ on:
       post_text:
         description: '確認過的完整文案（不會印在紀錄裡）'
         required: true
+      page_id:
+        description: '粉專編號（權杖管理多個粉專時才需要）'
+        required: false
+        default: ''
 permissions:
   contents: write
 concurrency:

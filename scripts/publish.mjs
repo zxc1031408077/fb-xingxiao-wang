@@ -2,9 +2,10 @@
 // 參數從事件檔讀（不印在公開紀錄）：video_url、post_text。
 import { readFile } from 'node:fs/promises';
 import { seal } from '../src/seal.mjs';
+import { resolvePage } from '../src/fb.mjs';
 
 const ev = process.env.GITHUB_EVENT_PATH ? JSON.parse(await readFile(process.env.GITHUB_EVENT_PATH, 'utf8')) : {};
-const { video_url: VIDEO_URL, post_text: POST_TEXT } = ev.inputs ?? {};
+const { video_url: VIDEO_URL, post_text: POST_TEXT, page_id: PAGE_ID = '' } = ev.inputs ?? {};
 const TOKEN = (process.env.FB_PAGE_TOKEN || '').trim();
 const VER = process.env.FB_GRAPH_VERSION || 'v22.0';
 const scrub = (s) => String(s).split(TOKEN || '\u0000').join('***').slice(0, 300);
@@ -14,10 +15,12 @@ try {
   if (!TOKEN) throw new Error('missing FB_PAGE_TOKEN');
   if (!/^https:\/\//.test(VIDEO_URL ?? '')) throw new Error('video_url must be https');
   if (!POST_TEXT) throw new Error('missing post_text');
-  const me = await (await fetch(`https://graph.facebook.com/${VER}/me?fields=id,name&access_token=${encodeURIComponent(TOKEN)}`)).json();
-  if (me.error) throw new Error(`FB token: ${scrub(me.error.message)}`);
-  out.page = { id: me.id, name: me.name };
-  const form = new URLSearchParams({ file_url: VIDEO_URL, description: POST_TEXT, published: 'true', access_token: TOKEN });
+  // 一定發在粉專，不會發到個人帳號
+  let page;
+  try { page = await resolvePage(TOKEN, { ver: VER, pageId: PAGE_ID }); } catch (e) { throw new Error(`FB token: ${scrub(e.message)}`); }
+  out.page = { id: page.id, name: page.name };
+  const me = { id: page.id };
+  const form = new URLSearchParams({ file_url: VIDEO_URL, description: POST_TEXT, published: 'true', access_token: page.token });
   const up = await (await fetch(`https://graph-video.facebook.com/${VER}/${me.id}/videos`, { method: 'POST', body: form })).json();
   if (up.error) throw new Error(`FB upload: ${scrub(up.error.message)}`);
   out.fbVideoId = up.id;

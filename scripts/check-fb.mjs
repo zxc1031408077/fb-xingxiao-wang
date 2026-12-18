@@ -1,5 +1,6 @@
 // 只讀取、不發文：檢查 FB_PAGE_TOKEN 是哪個粉專、有哪些權限、何時過期，加密存到 data 分支
 import { seal } from '../src/seal.mjs';
+import { resolvePage } from '../src/fb.mjs';
 
 const token = process.env.FB_PAGE_TOKEN;
 const ver = process.env.FB_GRAPH_VERSION || 'v22.0';
@@ -30,7 +31,16 @@ try {
   out.scopes = dbg.scopes ?? [];
   const need = ['pages_manage_posts', 'pages_read_engagement', 'pages_manage_engagement'];
   out.missingScopes = need.filter((s) => !out.scopes.includes(s));
-  out.ok = out.tokenType === 'PAGE' && out.isValid !== false;
+  if (out.tokenType === 'USER') {
+    try {
+      const page = await resolvePage(token, { ver });
+      const pd = (await get('debug_token', { input_token: page.token, access_token: page.token })).data ?? {};
+      out.page = { id: page.id, name: page.name, tasks: page.tasks, tokenType: pd.type, expiresAt: pd.expires_at ? new Date(pd.expires_at * 1000).toISOString() : 'never', scopes: pd.scopes };
+      out.ok = pd.type === 'PAGE' && pd.is_valid !== false && !out.missingScopes.includes('pages_manage_posts');
+    } catch (e) { out.pageError = e.message; out.pages = e.pages; }
+  } else {
+    out.ok = out.tokenType === 'PAGE' && out.isValid !== false;
+  }
 } catch (e) {
   out.error = e.message;
 }
