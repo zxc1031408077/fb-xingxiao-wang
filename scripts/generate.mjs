@@ -72,11 +72,12 @@ try {
 
   // 2. 建立影片任務（同樣內容用同一個冪等鍵，重跑不會重複生成）
   const prompt = `${CHARACTER || cfg.character} ${SAFETY} ${job.scene} ${job.rules || cfg.rules}`.slice(0, 2000);
-  const input = { prompt, duration: cfg.video.duration, resolution: cfg.video.resolution, quality: cfg.video.quality, aspect_ratio: cfg.video.aspect_ratio };
+  const V = { ...cfg.video, ...(job.video || {}) };
+  const input = { prompt, duration: V.duration, resolution: V.resolution, quality: V.quality, aspect_ratio: V.aspect_ratio };
   let mode = 'text-to-video';
   if (IMAGE_URL) { input.image_url = IMAGE_URL; mode = 'image-to-video'; }
   else if (REFERENCE_URL) { input.reference_image_urls = [REFERENCE_URL]; mode = 'reference-to-video'; }
-  const payload = { provider: 'leonardo', task_type: 'VIDEO_GENERATION', model: cfg.video.model, mode, input };
+  const payload = { provider: 'leonardo', task_type: 'VIDEO_GENERATION', model: V.model, mode, input };
   const idem = `fbxw-${createHash('sha256').update(JSON.stringify(payload) + REGEN).digest('hex').slice(0, 32)}`;
   let task = (await leo('POST', '/v1/tasks', payload, { 'Idempotency-Key': idem })).json;
   out.leoTaskUuid = task.task_uuid;

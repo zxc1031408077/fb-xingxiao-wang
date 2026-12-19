@@ -1,0 +1,39 @@
+# 旁白配音：用影片 API 的中文配音模型，結果加密存到 data 分支
+name: 旁白配音
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: '旁白稿（不會印在紀錄裡）'
+        required: true
+      voice_id:
+        description: '聲音'
+        required: false
+        default: 'zh_female_jitangnv_uranus_bigtts'
+      speed:
+        description: '語速 0.5–2.0'
+        required: false
+        default: '1.0'
+      regen:
+        description: '要重新生成時隨便填'
+        required: false
+        default: ''
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 配音
+        env:
+          LEO_API_URL: ${{ secrets.LEO_API_URL }}
+          LEO_PROXY_API_KEY: ${{ secrets.LEO_PROXY_API_KEY }}
+        run: node scripts/tts.mjs
+      - name: 加密結果存到 data 分支
+        if: always()
+        run: bash tools/push-data.sh
