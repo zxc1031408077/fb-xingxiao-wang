@@ -21,44 +21,44 @@
   ],
   "categories": [
     {
-      "key": "knit-dress",
-      "name": "針織洋裝",
-      "keyword": "針織洋裝"
+      "key": "teddy-coat",
+      "name": "泰迪絨外套",
+      "keyword": "泰迪 外套 女"
     },
     {
-      "key": "sweater",
-      "name": "毛衣",
-      "keyword": "毛衣 女"
+      "key": "hoodie",
+      "name": "帽T",
+      "keyword": "帽T 女"
     },
     {
-      "key": "puffer",
-      "name": "短版羽絨外套",
-      "keyword": "短版羽絨外套 女"
+      "key": "flare-pants",
+      "name": "喇叭褲",
+      "keyword": "喇叭褲 女"
     },
     {
-      "key": "wide-pants",
-      "name": "寬褲",
-      "keyword": "寬褲 女"
+      "key": "knit-long-skirt",
+      "name": "針織長裙",
+      "keyword": "針織長裙"
     },
     {
-      "key": "pleated-skirt",
-      "name": "百褶裙",
-      "keyword": "百褶裙"
+      "key": "denim-jacket",
+      "name": "牛仔外套",
+      "keyword": "牛仔外套 女"
     },
     {
-      "key": "boots",
-      "name": "長靴",
-      "keyword": "長靴 女"
+      "key": "wool-coat",
+      "name": "毛呢大衣",
+      "keyword": "毛呢大衣 女"
     },
     {
-      "key": "sports-bra",
-      "name": "運動內衣",
-      "keyword": "運動內衣"
+      "key": "ankle-boots",
+      "name": "短靴",
+      "keyword": "短靴 女"
     },
     {
-      "key": "party-dress",
-      "name": "聖誕跨年洋裝",
-      "keyword": "跨年 洋裝"
+      "key": "turtleneck",
+      "name": "高領上衣",
+      "keyword": "高領 上衣 女"
     }
   ]
 }
