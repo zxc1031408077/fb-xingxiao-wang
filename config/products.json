@@ -21,44 +21,44 @@
   ],
   "categories": [
     {
-      "key": "scarf",
-      "name": "圍巾",
-      "keyword": "圍巾 女 冬"
+      "key": "wool-coat",
+      "name": "毛呢大衣",
+      "keyword": "毛呢大衣 女"
     },
     {
-      "key": "knit-set",
-      "name": "針織套裝",
-      "keyword": "針織套裝 女"
+      "key": "plaid-skirt",
+      "name": "格紋裙",
+      "keyword": "格紋裙 女"
     },
     {
-      "key": "denim-skirt",
-      "name": "牛仔裙",
-      "keyword": "牛仔裙 長裙"
+      "key": "knit-dress",
+      "name": "針織洋裝",
+      "keyword": "針織洋裝 女"
     },
     {
-      "key": "leather-jacket",
-      "name": "皮衣外套",
-      "keyword": "皮衣外套 女"
+      "key": "trousers",
+      "name": "西裝褲",
+      "keyword": "西裝褲 女 高腰"
     },
     {
-      "key": "beanie",
-      "name": "毛帽",
-      "keyword": "毛帽 女"
+      "key": "quilted-jacket",
+      "name": "鋪棉外套",
+      "keyword": "鋪棉外套 女"
     },
     {
-      "key": "long-dress",
-      "name": "長袖洋裝",
-      "keyword": "長袖洋裝 秋冬"
+      "key": "long-sweater",
+      "name": "長版毛衣",
+      "keyword": "長版毛衣 女"
     },
     {
-      "key": "cargo-pants",
-      "name": "工裝褲",
-      "keyword": "工裝褲 女"
+      "key": "corduroy-shirt",
+      "name": "燈芯絨襯衫外套",
+      "keyword": "燈芯絨 襯衫 女"
     },
     {
-      "key": "sweater-vest",
-      "name": "毛衣背心",
-      "keyword": "毛衣背心 女"
+      "key": "fleece-vest",
+      "name": "毛絨背心",
+      "keyword": "毛絨背心 女"
     }
   ]
 }
