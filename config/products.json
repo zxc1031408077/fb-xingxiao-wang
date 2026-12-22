@@ -21,44 +21,44 @@
   ],
   "categories": [
     {
-      "key": "sweatshirt",
-      "name": "大學T",
-      "keyword": "大學T 女"
+      "key": "scarf",
+      "name": "圍巾",
+      "keyword": "圍巾 女 冬"
     },
     {
-      "key": "blazer",
-      "name": "西裝外套",
-      "keyword": "西裝外套 女"
+      "key": "knit-set",
+      "name": "針織套裝",
+      "keyword": "針織套裝 女"
     },
     {
-      "key": "corduroy-pants",
-      "name": "燈芯絨褲",
-      "keyword": "燈芯絨 褲 女"
+      "key": "denim-skirt",
+      "name": "牛仔裙",
+      "keyword": "牛仔裙 長裙"
     },
     {
-      "key": "lamb-coat",
-      "name": "羊羔毛外套",
-      "keyword": "羊羔毛外套 女"
+      "key": "leather-jacket",
+      "name": "皮衣外套",
+      "keyword": "皮衣外套 女"
     },
     {
-      "key": "knit-vest",
-      "name": "針織背心",
-      "keyword": "針織背心 女"
+      "key": "beanie",
+      "name": "毛帽",
+      "keyword": "毛帽 女"
     },
     {
-      "key": "shirt",
-      "name": "襯衫",
-      "keyword": "襯衫 女 長袖"
+      "key": "long-dress",
+      "name": "長袖洋裝",
+      "keyword": "長袖洋裝 秋冬"
     },
     {
-      "key": "track-set",
-      "name": "運動套裝",
-      "keyword": "運動套裝 女"
+      "key": "cargo-pants",
+      "name": "工裝褲",
+      "keyword": "工裝褲 女"
     },
     {
-      "key": "knit-dress2",
-      "name": "毛衣洋裝",
-      "keyword": "毛衣洋裝"
+      "key": "sweater-vest",
+      "name": "毛衣背心",
+      "keyword": "毛衣背心 女"
     }
   ]
 }
