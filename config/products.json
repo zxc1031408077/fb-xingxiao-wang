@@ -21,44 +21,44 @@
   ],
   "categories": [
     {
-      "key": "wool-coat",
-      "name": "毛呢大衣",
-      "keyword": "毛呢大衣 女"
+      "key": "cape",
+      "name": "斗篷外套",
+      "keyword": "斗篷外套 女"
     },
     {
-      "key": "plaid-skirt",
-      "name": "格紋裙",
-      "keyword": "格紋裙 女"
+      "key": "wool-skirt",
+      "name": "毛呢短裙",
+      "keyword": "毛呢 短裙 女"
     },
     {
-      "key": "knit-dress",
-      "name": "針織洋裝",
-      "keyword": "針織洋裝 女"
+      "key": "leather-pants",
+      "name": "皮褲",
+      "keyword": "皮褲 女 加絨"
     },
     {
-      "key": "trousers",
-      "name": "西裝褲",
-      "keyword": "西裝褲 女 高腰"
+      "key": "velvet-dress",
+      "name": "絲絨洋裝",
+      "keyword": "絲絨洋裝 女"
     },
     {
-      "key": "quilted-jacket",
-      "name": "鋪棉外套",
-      "keyword": "鋪棉外套 女"
+      "key": "sweater-dress",
+      "name": "毛衣裙",
+      "keyword": "毛衣裙 女"
     },
     {
-      "key": "long-sweater",
-      "name": "長版毛衣",
-      "keyword": "長版毛衣 女"
+      "key": "plaid-shirt",
+      "name": "格子襯衫",
+      "keyword": "格子襯衫 女 長袖"
     },
     {
-      "key": "corduroy-shirt",
-      "name": "燈芯絨襯衫外套",
-      "keyword": "燈芯絨 襯衫 女"
+      "key": "toggle-coat",
+      "name": "牛角扣外套",
+      "keyword": "牛角扣外套 女"
     },
     {
-      "key": "fleece-vest",
-      "name": "毛絨背心",
-      "keyword": "毛絨背心 女"
+      "key": "knit-cardigan-long",
+      "name": "長版針織外套",
+      "keyword": "長版針織外套 女"
     }
   ]
 }
