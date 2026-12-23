@@ -71,5 +71,17 @@ if (MODE === 'scan') {
   }
   console.log(`links ${out.items.filter((x) => x.affiliateLink).length}/${ids.length}`);
 }
+else if (MODE === 'images') {
+  // 只下載商品主圖（不呼叫蝦皮 API），輸入一行一個「商品編號 圖片網址」
+  out.items = [];
+  for (const line of String(ev.inputs?.keywords ?? '').split(/\n|\|/).slice(0, 150)) {
+    const [id, url] = line.trim().split(/\s+/);
+    if (!/^\d+$/.test(id || '') || !/^https:\/\/cf\.shopee\.tw\//.test(url || '')) continue;
+    const r = { itemId: id };
+    try { const res = await fetch(url + '_tn'); r.status = res.status; if (res.ok) r.image = Buffer.from(await res.arrayBuffer()).toString('base64'); } catch (e) { r.error = String(e.message).slice(0, 100); }
+    out.items.push(r);
+  }
+  console.log(`images ${out.items.filter((x) => x.image).length}`);
+}
 out.finishedAt = new Date().toISOString();
 await seal(`scan-${MODE}`, out);
