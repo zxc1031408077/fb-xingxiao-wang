@@ -21,44 +21,74 @@
   ],
   "categories": [
     {
-      "key": "cape",
-      "name": "斗篷外套",
-      "keyword": "斗篷外套 女"
+      "key": "red-sweater",
+      "name": "紅色毛衣",
+      "keyword": "紅色毛衣 女"
     },
     {
-      "key": "wool-skirt",
-      "name": "毛呢短裙",
-      "keyword": "毛呢 短裙 女"
+      "key": "cny-dress",
+      "name": "過年紅洋裝",
+      "keyword": "過年 紅色洋裝"
     },
     {
-      "key": "leather-pants",
-      "name": "皮褲",
-      "keyword": "皮褲 女 加絨"
+      "key": "qipao",
+      "name": "改良旗袍",
+      "keyword": "改良旗袍 女"
     },
     {
-      "key": "velvet-dress",
-      "name": "絲絨洋裝",
-      "keyword": "絲絨洋裝 女"
+      "key": "red-cardigan",
+      "name": "紅色針織外套",
+      "keyword": "紅色 針織外套 女"
     },
     {
-      "key": "sweater-dress",
-      "name": "毛衣裙",
-      "keyword": "毛衣裙 女"
+      "key": "short-wool-coat",
+      "name": "短版毛呢外套",
+      "keyword": "毛呢外套 女 短版"
     },
     {
-      "key": "plaid-shirt",
-      "name": "格子襯衫",
-      "keyword": "格子襯衫 女 長袖"
+      "key": "short-down",
+      "name": "短版羽絨外套",
+      "keyword": "羽絨外套 女 短版"
     },
     {
-      "key": "toggle-coat",
-      "name": "牛角扣外套",
-      "keyword": "牛角扣外套 女"
+      "key": "fleece-jeans",
+      "name": "加絨牛仔褲",
+      "keyword": "加絨 牛仔褲 女"
     },
     {
-      "key": "knit-cardigan-long",
-      "name": "長版針織外套",
-      "keyword": "長版針織外套 女"
+      "key": "fleece-leggings",
+      "name": "加絨內搭褲",
+      "keyword": "加絨 內搭褲 女"
+    },
+    {
+      "key": "snow-boots",
+      "name": "雪靴",
+      "keyword": "雪靴 女"
+    },
+    {
+      "key": "ankle-boots",
+      "name": "短靴",
+      "keyword": "短靴 女"
+    },
+    {
+      "key": "martin-boots",
+      "name": "馬丁靴",
+      "keyword": "馬丁靴 女"
+    },
+    {
+      "key": "gloves",
+      "name": "手套",
+      "keyword": "手套 女 冬"
+    },
+    {
+      "key": "knit-beret",
+      "name": "貝雷帽",
+      "keyword": "貝雷帽 女"
+    },
+    {
+      "key": "sherpa-hoodie",
+      "name": "羊羔毛帽T",
+      "keyword": "羊羔毛 帽T 女"
     }
   ]
 }
