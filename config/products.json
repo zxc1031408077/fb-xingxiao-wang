@@ -23,112 +23,112 @@
     {
       "key": "red-sweater",
       "name": "紅色毛衣",
-      "keyword": "紅色 毛衣 女 新年"
+      "keyword": "紅色毛衣 女"
     },
     {
       "key": "red-dress",
-      "name": "紅色洋裝",
-      "keyword": "紅色 洋裝 女 長袖"
+      "name": "過年洋裝",
+      "keyword": "過年 洋裝 女"
     },
     {
-      "key": "red-knit",
-      "name": "紅色針織",
-      "keyword": "紅色 針織上衣 女"
+      "key": "red-knit-top",
+      "name": "紅色上衣",
+      "keyword": "紅色 上衣 女 長袖"
     },
     {
-      "key": "wool-coat2",
+      "key": "qipao",
+      "name": "旗袍",
+      "keyword": "旗袍 改良 女 日常"
+    },
+    {
+      "key": "date-dress",
+      "name": "約會洋裝",
+      "keyword": "約會 洋裝 女"
+    },
+    {
+      "key": "knit-dress",
+      "name": "針織洋裝",
+      "keyword": "針織洋裝 女"
+    },
+    {
+      "key": "floral-dress",
+      "name": "碎花洋裝",
+      "keyword": "碎花洋裝 女"
+    },
+    {
+      "key": "trench",
+      "name": "風衣",
+      "keyword": "風衣 女 長版"
+    },
+    {
+      "key": "denim-jacket",
+      "name": "牛仔外套",
+      "keyword": "牛仔外套 女"
+    },
+    {
+      "key": "wool-coat",
       "name": "大衣",
-      "keyword": "大衣 女 長版"
+      "keyword": "毛呢大衣 女"
     },
     {
-      "key": "short-coat",
-      "name": "短大衣",
-      "keyword": "短大衣 女"
-    },
-    {
-      "key": "puffer-coat",
-      "name": "羽絨棉服",
-      "keyword": "棉服 女 冬"
-    },
-    {
-      "key": "knit-dress2",
-      "name": "毛衣洋裝",
-      "keyword": "毛衣 洋裝 女"
-    },
-    {
-      "key": "turtleneck2",
-      "name": "高領上衣",
-      "keyword": "高領 上衣 女 冬"
-    },
-    {
-      "key": "knit-cardigan",
-      "name": "針織開衫",
-      "keyword": "針織開衫 女"
-    },
-    {
-      "key": "fleece-top",
-      "name": "刷毛上衣",
-      "keyword": "刷毛 上衣 女"
-    },
-    {
-      "key": "corduroy",
-      "name": "燈芯絨",
-      "keyword": "燈芯絨 女 外套"
-    },
-    {
-      "key": "wide-pants",
-      "name": "寬褲",
-      "keyword": "寬褲 女 冬"
-    },
-    {
-      "key": "skirt-long",
+      "key": "long-skirt",
       "name": "長裙",
-      "keyword": "長裙 女 冬"
-    },
-    {
-      "key": "denim",
-      "name": "牛仔褲",
-      "keyword": "牛仔褲 女 高腰"
-    },
-    {
-      "key": "flare-pants",
-      "name": "喇叭褲",
-      "keyword": "喇叭褲 女"
-    },
-    {
-      "key": "set",
-      "name": "套裝",
-      "keyword": "套裝 女 冬"
-    },
-    {
-      "key": "vest",
-      "name": "背心",
-      "keyword": "針織背心 女"
+      "keyword": "長裙 女"
     },
     {
       "key": "shirt",
       "name": "襯衫",
-      "keyword": "襯衫 女 長袖"
+      "keyword": "襯衫 女"
     },
     {
-      "key": "hoodie",
-      "name": "帽T",
-      "keyword": "帽T 女"
+      "key": "corduroy",
+      "name": "燈芯絨褲",
+      "keyword": "燈芯絨褲 女"
     },
     {
-      "key": "sweatshirt",
-      "name": "大學T",
-      "keyword": "大學T 女 寬鬆"
+      "key": "tweed",
+      "name": "小香風",
+      "keyword": "小香風 外套 女"
     },
     {
-      "key": "jacket",
-      "name": "夾克",
-      "keyword": "夾克 女"
+      "key": "beret",
+      "name": "貝雷帽",
+      "keyword": "貝雷帽"
     },
     {
-      "key": "blouse",
-      "name": "上衣",
-      "keyword": "長袖上衣 女"
+      "key": "bag",
+      "name": "包包",
+      "keyword": "斜背包 女"
+    },
+    {
+      "key": "scarf",
+      "name": "圍巾",
+      "keyword": "圍巾 女"
+    },
+    {
+      "key": "mary-jane",
+      "name": "瑪麗珍鞋",
+      "keyword": "瑪麗珍鞋"
+    },
+    {
+      "key": "sneakers",
+      "name": "休閒鞋",
+      "keyword": "休閒鞋 女"
+    },
+    {
+      "key": "cardigan-v",
+      "name": "V領開衫",
+      "keyword": "V領 開衫 女"
+    },
+    {
+      "key": "puff-top",
+      "name": "泡泡袖",
+      "keyword": "泡泡袖 上衣"
+    },
+    {
+      "key": "jogger",
+      "name": "束口褲",
+      "keyword": "束口褲 女"
     }
   ]
 }
