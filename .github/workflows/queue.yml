@@ -1,0 +1,44 @@
+# 排程佇列：每天台北早上 9 點檢查，把使用者確認過、進入 FB 可排範圍（約 4 週內）的影片排上去。
+# 內容加密存在 data 分支 q/，公開紀錄只印數量。
+name: 排程佇列
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'run＝檢查並排程；seal＝存入新佇列（覆蓋舊的）'
+        required: true
+        default: 'run'
+      queue:
+        description: 'mode=seal 時：確認過的佇列 JSON（不會印在紀錄裡）'
+        required: false
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 佇列
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          MODE: ${{ github.event.inputs.mode || 'run' }}
+        run: |
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          case "$MODE" in run|seal) node scripts/queue.mjs "$MODE" ;; *) echo "bad mode"; exit 1 ;; esac
+      - name: 更新佇列狀態
+        if: always()
+        run: bash tools/push-q.sh
+      - name: 加密結果存到 data 分支
+        if: always()
+        run: bash tools/push-data.sh
