@@ -21,114 +21,114 @@
   ],
   "categories": [
     {
-      "key": "spring-dress",
-      "name": "春季洋裝",
-      "keyword": "洋裝 女 春季"
+      "key": "mohair",
+      "name": "馬海毛",
+      "keyword": "馬海毛 毛衣"
     },
     {
-      "key": "trench2",
-      "name": "風衣外套",
-      "keyword": "風衣外套 女 春"
+      "key": "cashmere",
+      "name": "羊絨",
+      "keyword": "羊絨 毛衣 女"
     },
     {
-      "key": "denim-jacket2",
-      "name": "牛仔外套",
-      "keyword": "丹寧外套 女"
+      "key": "turtleneck3",
+      "name": "高領毛衣",
+      "keyword": "高領毛衣 女"
     },
     {
-      "key": "blouse-spring",
-      "name": "襯衫上衣",
-      "keyword": "上衣 女 春季 長袖"
+      "key": "vneck",
+      "name": "V領毛衣",
+      "keyword": "V領 毛衣 女"
     },
     {
-      "key": "knit-vest3",
-      "name": "針織背心",
-      "keyword": "背心 女 針織"
+      "key": "cable",
+      "name": "麻花毛衣",
+      "keyword": "麻花 毛衣 女"
     },
     {
-      "key": "cardigan-thin",
-      "name": "薄外套",
-      "keyword": "薄外套 女"
+      "key": "cropped-jacket",
+      "name": "短版外套",
+      "keyword": "短版外套 女"
     },
     {
-      "key": "cropped-cardigan",
-      "name": "小外套",
-      "keyword": "小外套 女"
+      "key": "bomber",
+      "name": "飛行外套",
+      "keyword": "飛行外套 女"
     },
     {
-      "key": "pleated-skirt",
-      "name": "百褶裙",
-      "keyword": "百褶裙 女"
+      "key": "baseball",
+      "name": "棒球外套",
+      "keyword": "棒球外套 女"
     },
     {
-      "key": "a-line-long",
-      "name": "半身裙",
-      "keyword": "半身長裙 女"
+      "key": "fleece-jacket",
+      "name": "搖粒絨",
+      "keyword": "搖粒絨 外套 女"
     },
     {
-      "key": "suit-pants",
-      "name": "西裝褲",
-      "keyword": "西褲 女"
+      "key": "down-vest",
+      "name": "羽絨背心",
+      "keyword": "羽絨背心 女"
     },
     {
-      "key": "cargo",
-      "name": "工裝褲",
-      "keyword": "工裝褲 女"
+      "key": "plaid-shirt2",
+      "name": "格紋襯衫",
+      "keyword": "格紋 襯衫 女"
     },
     {
-      "key": "sweatshirt2",
-      "name": "衛衣",
-      "keyword": "衛衣 女"
+      "key": "knit-dress3",
+      "name": "毛衣裙",
+      "keyword": "針織連衣裙 女"
     },
     {
-      "key": "polo",
-      "name": "Polo衫",
-      "keyword": "polo 女 長袖"
+      "key": "shirt-dress2",
+      "name": "襯衫裙",
+      "keyword": "襯衫裙 女"
     },
     {
-      "key": "stripe",
-      "name": "條紋上衣",
-      "keyword": "條紋 女"
+      "key": "maxi-skirt",
+      "name": "長裙",
+      "keyword": "長裙 女 秋冬"
     },
     {
-      "key": "sneaker2",
-      "name": "帆布鞋",
-      "keyword": "帆布鞋 女"
+      "key": "mini-skirt",
+      "name": "短裙",
+      "keyword": "短裙 女 秋冬"
     },
     {
-      "key": "flats",
-      "name": "平底鞋",
-      "keyword": "平底鞋 女"
+      "key": "corduroy-skirt",
+      "name": "燈芯絨裙",
+      "keyword": "燈芯絨 裙"
     },
     {
-      "key": "crossbody",
-      "name": "斜背包",
-      "keyword": "小包 女 斜背"
+      "key": "leggings2",
+      "name": "鯊魚褲",
+      "keyword": "鯊魚褲 女"
     },
     {
-      "key": "hat2",
-      "name": "漁夫帽",
-      "keyword": "漁夫帽"
+      "key": "yoga-set",
+      "name": "瑜珈服",
+      "keyword": "瑜珈服 女 長袖"
     },
     {
-      "key": "scrunchie",
-      "name": "髮圈",
-      "keyword": "髮圈 大腸圈"
+      "key": "home-slipper",
+      "name": "室內拖鞋",
+      "keyword": "室內拖鞋 女 冬"
     },
     {
-      "key": "bracelet",
-      "name": "手鍊",
-      "keyword": "手鍊 女"
+      "key": "hair-claw",
+      "name": "鯊魚夾",
+      "keyword": "鯊魚夾"
     },
     {
-      "key": "ring",
-      "name": "戒指",
-      "keyword": "戒指 女"
+      "key": "scarf2",
+      "name": "圍巾",
+      "keyword": "圍巾 冬 保暖"
     },
     {
-      "key": "belt",
-      "name": "皮帶",
-      "keyword": "皮帶 女"
+      "key": "earmuff2",
+      "name": "耳罩",
+      "keyword": "耳罩 保暖"
     }
   ]
 }
