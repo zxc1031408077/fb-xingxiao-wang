@@ -21,64 +21,114 @@
   ],
   "categories": [
     {
-      "key": "overalls",
-      "name": "吊帶褲",
-      "keyword": "吊帶褲 女"
+      "key": "sweater-w",
+      "name": "毛衣",
+      "keyword": "毛衣 女"
     },
     {
-      "key": "pinafore2",
-      "name": "背帶裙",
-      "keyword": "背帶裙 女"
+      "key": "knit-top",
+      "name": "針織上衣",
+      "keyword": "針織上衣 女"
     },
     {
-      "key": "jumpsuit",
-      "name": "連身褲",
-      "keyword": "連身褲 女 長袖"
+      "key": "cardigan-w",
+      "name": "開衫",
+      "keyword": "開衫 女"
     },
     {
-      "key": "blazer",
-      "name": "西裝外套",
-      "keyword": "西裝外套 女"
+      "key": "coat-w",
+      "name": "外套",
+      "keyword": "外套 女 冬"
     },
     {
-      "key": "denim-skirt",
-      "name": "牛仔裙",
-      "keyword": "牛仔裙 女"
+      "key": "jacket-w",
+      "name": "夾克外套",
+      "keyword": "夾克 女 外套"
     },
     {
-      "key": "fluffy-coat",
-      "name": "毛毛外套",
-      "keyword": "毛毛外套 女"
+      "key": "skirt-w",
+      "name": "裙子",
+      "keyword": "裙子 女 冬"
     },
     {
-      "key": "loose-sweater",
-      "name": "寬鬆毛衣",
-      "keyword": "毛衣 女 寬鬆"
+      "key": "pants-w",
+      "name": "長褲",
+      "keyword": "長褲 女"
     },
     {
-      "key": "chiffon",
-      "name": "雪紡上衣",
-      "keyword": "雪紡上衣 女 長袖"
+      "key": "jeans-w",
+      "name": "牛仔",
+      "keyword": "牛仔 女 長褲"
     },
     {
-      "key": "sport-set",
-      "name": "運動套裝",
-      "keyword": "運動套裝 女"
+      "key": "dress-w",
+      "name": "洋裝",
+      "keyword": "洋裝 女"
     },
     {
-      "key": "long-dress",
-      "name": "長袖洋裝",
-      "keyword": "洋裝 女 長袖"
+      "key": "set-w",
+      "name": "兩件式",
+      "keyword": "兩件式 女"
     },
     {
-      "key": "knit-vest2",
-      "name": "毛衣背心",
-      "keyword": "毛衣背心 女"
+      "key": "hoodie-w",
+      "name": "連帽",
+      "keyword": "連帽 女"
     },
     {
-      "key": "cny-top",
-      "name": "新年上衣",
-      "keyword": "新年 上衣 女"
+      "key": "vest-w",
+      "name": "背心外套",
+      "keyword": "背心 外套 女"
+    },
+    {
+      "key": "shoes-w",
+      "name": "鞋",
+      "keyword": "鞋 女 冬"
+    },
+    {
+      "key": "boots-w",
+      "name": "靴",
+      "keyword": "靴子 女"
+    },
+    {
+      "key": "bag-w",
+      "name": "包",
+      "keyword": "包包 女 肩背"
+    },
+    {
+      "key": "hat-w",
+      "name": "帽",
+      "keyword": "帽子 女 冬"
+    },
+    {
+      "key": "gloves-w",
+      "name": "手套",
+      "keyword": "手套 女"
+    },
+    {
+      "key": "socks-w",
+      "name": "襪子",
+      "keyword": "襪子 女 冬"
+    },
+    {
+      "key": "pajama-w",
+      "name": "睡衣",
+      "keyword": "睡衣 女 冬"
+    },
+    {
+      "key": "inner-w",
+      "name": "內搭",
+      "keyword": "內搭 女 冬"
+    },
+    {
+      "key": "legging-w",
+      "name": "內搭褲",
+      "keyword": "內搭褲 女"
+    },
+    {
+      "key": "shirt-w",
+      "name": "襯衫",
+      "keyword": "襯衫 女"
     }
   ]
 }
