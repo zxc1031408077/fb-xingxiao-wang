@@ -65,6 +65,7 @@ if (MODE === 'scan') {
       const prices = same.map((m) => num(m.priceMin ?? m.price)).filter((p) => p > 0).sort((a, b) => a - b);
       r.sameListings = prices.length; r.sameLowest = prices[0] ?? null;
       r.tooPricey = prices.length ? price > prices[0] * 1.15 : false;
+      r.same = same.sort((a, b) => num(a.priceMin ?? a.price) - num(b.priceMin ?? b.price)).slice(0, 8).map((m) => ({ itemId: String(m.itemId), title: m.productName, price: num(m.priceMin ?? m.price), commissionRate: num(m.commissionRate), sales: num(m.sales), rating: num(m.ratingStar), shopId: String(m.shopId ?? ''), imageUrl: m.imageUrl, fails: passes(m) }));
       r.affiliateLink = await client.shortLink(n.productLink, cfg.subId);
     } catch (e) { r.error = String(e.message).slice(0, 200); }
     out.items.push(r);
