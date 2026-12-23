@@ -1,6 +1,7 @@
 # 生成一支影片。預設是「預覽」：只把影片和截圖加密存到 data 分支，不碰 FB。
 # 關掉預覽時才會存成 FB 粉專草稿（仍不公開）。只會手動觸發。
 name: 生成影片
+run-name: 生成影片 ${{ inputs.job }}
 on:
   workflow_dispatch:
     inputs:
