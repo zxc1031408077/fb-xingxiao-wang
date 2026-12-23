@@ -27,7 +27,9 @@ if (MODE === 'scan') {
   const kws = String(ev.inputs?.keywords ?? '').split(/\n|\|/).map((s) => s.trim()).filter(Boolean).slice(0, 200);
   const plan = [{ sortType: 2, pages: 5 }, { sortType: 5, pages: 3 }, { sortType: 1, pages: 2 }];
   const all = new Map(); const per = []; let calls = 0, returned = 0;
+  const t0 = Date.now(); let truncated = false;
   for (const kw of kws) {
+    if (Date.now() - t0 > 45 * 60e3) { truncated = true; break; }
     const seen = new Set();
     for (const s of plan) for (let p = 1; p <= s.pages; p++) {
       let nodes = [];
@@ -45,7 +47,7 @@ if (MODE === 'scan') {
     const f = passes(n); f.forEach((x) => fails[x]++);
     if (!f.length) { pass++; items.push({ itemId: String(n.itemId), title: n.productName, price: num(n.priceMin ?? n.price), commissionRate: num(n.commissionRate), sales: num(n.sales), rating: num(n.ratingStar), shopId: String(n.shopId ?? ''), shopName: n.shopName, imageUrl: n.imageUrl, productLink: n.productLink, kws: [...k] }); }
   }
-  Object.assign(out, { keywords: kws.length, apiCalls: calls, returned, unique: all.size, failsByRule: fails, passAll: pass, perKeyword: per, items });
+  Object.assign(out, { truncated, keywordsDone: per.length, keywords: kws.length, apiCalls: calls, returned, unique: all.size, failsByRule: fails, passAll: pass, perKeyword: per, items });
   console.log(`keywords ${kws.length}, calls ${calls}, unique ${all.size}, pass ${pass}`);
 } else if (MODE === 'links') {
   const ids = String(ev.inputs?.keywords ?? '').split(/[,\s|]+/).filter((x) => /^\d+$/.test(x)).slice(0, 150);

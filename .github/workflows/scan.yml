@@ -14,7 +14,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: scan-${{ inputs.mode }}
+  group: scan-${{ inputs.mode }}-${{ github.run_id }}
   cancel-in-progress: false
 jobs:
   run:
