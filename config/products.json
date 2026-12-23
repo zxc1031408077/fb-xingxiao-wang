@@ -1,7 +1,7 @@
 {
   "subId": "fb",
   "minRating": 4.7,
-  "minSales": 100,
+  "minSales": 50,
   "minRate": 0.05,
   "minCommission": 30,
   "priceMin": 200,
