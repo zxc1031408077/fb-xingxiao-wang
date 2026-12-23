@@ -12,7 +12,7 @@ const MODE = process.argv[2];
 const ev = process.env.GITHUB_EVENT_PATH ? JSON.parse(await readFile(process.env.GITHUB_EVENT_PATH, 'utf8')) : {};
 const TOKEN = (process.env.FB_PAGE_TOKEN || '').trim();
 const VER = process.env.FB_GRAPH_VERSION || 'v22.0';
-const WINDOW_DAYS = 27;
+const WINDOW_DAYS = 30; // FB 實際可排範圍約 28–29 天；超出會回「時間無效」，那支就隔天再試
 const scrub = (s) => String(s).split(TOKEN || '\u0000').join('***').slice(0, 300);
 const key = () => createHmac('sha256', TOKEN).update('fb-queue-v1').digest();
 const hid = (it) => createHash('sha256').update(`${it.id}|${it.at}`).digest('hex').slice(0, 32);
@@ -56,13 +56,14 @@ try {
         if (t < now / 1000 + 900) { r.error = 'missed: less than 15 min ahead'; res.items.push(r); continue; }
         const form = new URLSearchParams({ file_url: it.url, description: it.text, published: 'false', scheduled_publish_time: String(t), access_token: page.token });
         const up = await (await fetch(`https://graph-video.facebook.com/${VER}/${page.id}/videos`, { method: 'POST', body: form })).json().catch((e) => ({ error: { message: e.message } }));
-        if (up.error) r.error = `FB upload: ${scrub(up.error.message)}`;
+        if (up.error && /scheduled publish time/i.test(up.error.message || '')) r.notYet = true;
+        else if (up.error) r.error = `FB upload: ${scrub(up.error.message)}`;
         else { r.fbVideoId = up.id; r.scheduledFor = new Date(t * 1000).toISOString(); done.add(hid(it)); }
         res.items.push(r);
       }
       await writeFile(outFile('done.txt'), [...done].join('\n') + '\n');
       res.remaining = q.filter((it) => !done.has(hid(it))).length;
-      console.log(`scheduled ${res.items.filter((x) => x.fbVideoId).length}, failed ${res.items.filter((x) => x.error).length}, remaining ${res.remaining}`);
+      console.log(`scheduled ${res.items.filter((x) => x.fbVideoId).length}, not yet ${res.items.filter((x) => x.notYet).length}, failed ${res.items.filter((x) => x.error).length}, remaining ${res.remaining}`);
       if (res.items.some((x) => x.error)) process.exitCode = 1;
     }
   } else throw new Error('mode must be seal or run');
