@@ -21,74 +21,129 @@
   ],
   "categories": [
     {
-      "key": "red-sweater",
-      "name": "紅色毛衣",
-      "keyword": "紅色毛衣 女"
+      "key": "date-dress",
+      "name": "約會洋裝",
+      "keyword": "約會 洋裝 女"
     },
     {
-      "key": "cny-dress",
-      "name": "過年紅洋裝",
-      "keyword": "過年 紅色洋裝"
+      "key": "floral-dress",
+      "name": "碎花洋裝",
+      "keyword": "碎花洋裝 長袖"
     },
     {
-      "key": "qipao",
-      "name": "改良旗袍",
-      "keyword": "改良旗袍 女"
+      "key": "bodycon-knit",
+      "name": "修身針織洋裝",
+      "keyword": "針織洋裝 修身 長袖"
     },
     {
-      "key": "red-cardigan",
-      "name": "紅色針織外套",
-      "keyword": "紅色 針織外套 女"
+      "key": "lace-top",
+      "name": "蕾絲上衣",
+      "keyword": "蕾絲上衣 女"
     },
     {
-      "key": "short-wool-coat",
-      "name": "短版毛呢外套",
-      "keyword": "毛呢外套 女 短版"
+      "key": "chiffon-blouse",
+      "name": "雪紡襯衫",
+      "keyword": "雪紡襯衫 女"
     },
     {
-      "key": "short-down",
-      "name": "短版羽絨外套",
-      "keyword": "羽絨外套 女 短版"
+      "key": "french-dress",
+      "name": "法式洋裝",
+      "keyword": "法式洋裝 女"
     },
     {
-      "key": "fleece-jeans",
-      "name": "加絨牛仔褲",
-      "keyword": "加絨 牛仔褲 女"
+      "key": "tweed-jacket",
+      "name": "小香風外套",
+      "keyword": "小香風外套 女"
     },
     {
-      "key": "fleece-leggings",
-      "name": "加絨內搭褲",
-      "keyword": "加絨 內搭褲 女"
+      "key": "shirt-dress",
+      "name": "襯衫洋裝",
+      "keyword": "襯衫洋裝 女"
     },
     {
-      "key": "snow-boots",
-      "name": "雪靴",
-      "keyword": "雪靴 女"
+      "key": "mary-jane",
+      "name": "瑪麗珍鞋",
+      "keyword": "瑪麗珍鞋 女"
     },
     {
-      "key": "ankle-boots",
-      "name": "短靴",
-      "keyword": "短靴 女"
+      "key": "trench",
+      "name": "風衣",
+      "keyword": "風衣外套 女"
     },
     {
-      "key": "martin-boots",
-      "name": "馬丁靴",
-      "keyword": "馬丁靴 女"
+      "key": "denim-jacket",
+      "name": "牛仔外套",
+      "keyword": "牛仔外套 女"
     },
     {
-      "key": "gloves",
-      "name": "手套",
-      "keyword": "手套 女 冬"
+      "key": "thin-cardigan",
+      "name": "薄針織外套",
+      "keyword": "針織外套 女 薄款"
     },
     {
-      "key": "knit-beret",
-      "name": "貝雷帽",
-      "keyword": "貝雷帽 女"
+      "key": "stripe-tee",
+      "name": "條紋長袖上衣",
+      "keyword": "條紋 長袖上衣 女"
     },
     {
-      "key": "sherpa-hoodie",
-      "name": "羊羔毛帽T",
-      "keyword": "羊羔毛 帽T 女"
+      "key": "pleated-long",
+      "name": "百褶長裙",
+      "keyword": "百褶長裙 女"
+    },
+    {
+      "key": "denim-long-skirt",
+      "name": "牛仔長裙",
+      "keyword": "牛仔長裙 女"
+    },
+    {
+      "key": "utility-jacket",
+      "name": "工裝外套",
+      "keyword": "工裝外套 女"
+    },
+    {
+      "key": "track-jacket",
+      "name": "運動外套",
+      "keyword": "運動外套 女"
+    },
+    {
+      "key": "loose-shirt",
+      "name": "寬鬆襯衫",
+      "keyword": "襯衫 女 寬鬆 長袖"
+    },
+    {
+      "key": "a-skirt",
+      "name": "A字半身裙",
+      "keyword": "半身裙 A字 女"
+    },
+    {
+      "key": "jogger",
+      "name": "束口褲",
+      "keyword": "束口褲 女"
+    },
+    {
+      "key": "mom-jeans",
+      "name": "老爹褲",
+      "keyword": "老爹褲 女 牛仔"
+    },
+    {
+      "key": "crop-sweater",
+      "name": "短版毛衣",
+      "keyword": "短版毛衣 女"
+    },
+    {
+      "key": "v-cardigan",
+      "name": "V領開衫",
+      "keyword": "V領 針織開衫 女"
+    },
+    {
+      "key": "puff-blouse",
+      "name": "泡泡袖上衣",
+      "keyword": "泡泡袖上衣 女"
+    },
+    {
+      "key": "knit-pants",
+      "name": "針織褲",
+      "keyword": "針織 寬褲 女"
     }
   ]
 }
