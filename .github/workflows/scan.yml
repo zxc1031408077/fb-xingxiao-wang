@@ -1,0 +1,35 @@
+# 大範圍掃蝦皮商品（只讀），列出全部符合選品規則的商品，結果加密存到 data 分支。只會手動觸發。
+name: 大範圍選品
+run-name: 大範圍選品 ${{ inputs.mode }}
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'scan＝掃關鍵字；links＝替商品編號做比價和分潤連結'
+        required: true
+        default: 'scan'
+      keywords:
+        description: 'scan：關鍵字（用 | 或換行分隔）；links：商品編號（不會印在紀錄裡）'
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: scan-${{ inputs.mode }}
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 掃商品
+        env:
+          SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+          SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
+        run: node scripts/scan.mjs
+      - name: 加密結果存到 data 分支
+        if: always()
+        run: bash tools/push-data.sh
