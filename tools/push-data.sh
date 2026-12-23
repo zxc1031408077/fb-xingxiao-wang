@@ -8,7 +8,7 @@ tmp=$(mktemp -d)
 cp "${files[@]}" "$tmp"/
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-for i in 1 2 3; do
+for i in 1 2 3 4 5 6 7 8 9 10; do
   if git fetch -q origin data 2>/dev/null; then git checkout -q -B data origin/data; else git checkout -q --orphan data; git rm -rq --cached . || true; fi
   git clean -fdxq -e out
   mkdir -p r
@@ -16,6 +16,6 @@ for i in 1 2 3; do
   git add r
   git commit -qm "encrypted result" || exit 0
   git push -q origin data && exit 0
-  sleep 3
+  sleep $((RANDOM % 8 + 2))
 done
 exit 1
