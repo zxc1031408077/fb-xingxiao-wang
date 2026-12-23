@@ -21,114 +21,94 @@
   ],
   "categories": [
     {
-      "key": "sweater-w",
-      "name": "毛衣",
-      "keyword": "毛衣 女"
+      "key": "earring",
+      "name": "耳環",
+      "keyword": "耳環 女"
     },
     {
-      "key": "knit-top",
-      "name": "針織上衣",
-      "keyword": "針織上衣 女"
+      "key": "necklace",
+      "name": "項鍊",
+      "keyword": "項鍊 女"
     },
     {
-      "key": "cardigan-w",
-      "name": "開衫",
-      "keyword": "開衫 女"
+      "key": "hairclip",
+      "name": "髮夾",
+      "keyword": "髮夾 女"
     },
     {
-      "key": "coat-w",
-      "name": "外套",
-      "keyword": "外套 女 冬"
+      "key": "hairband",
+      "name": "髮箍",
+      "keyword": "髮箍 女"
     },
     {
-      "key": "jacket-w",
-      "name": "夾克外套",
-      "keyword": "夾克 女 外套"
+      "key": "watch",
+      "name": "手錶",
+      "keyword": "手錶 女"
     },
     {
-      "key": "skirt-w",
-      "name": "裙子",
-      "keyword": "裙子 女 冬"
+      "key": "shawl",
+      "name": "披肩",
+      "keyword": "披肩 女"
     },
     {
-      "key": "pants-w",
-      "name": "長褲",
-      "keyword": "長褲 女"
+      "key": "plaid-coat",
+      "name": "格紋外套",
+      "keyword": "格紋外套 女"
     },
     {
-      "key": "jeans-w",
-      "name": "牛仔",
-      "keyword": "牛仔 女 長褲"
+      "key": "shirt-jacket",
+      "name": "襯衫外套",
+      "keyword": "襯衫外套 女"
     },
     {
-      "key": "dress-w",
-      "name": "洋裝",
-      "keyword": "洋裝 女"
+      "key": "knit-skirt",
+      "name": "針織裙",
+      "keyword": "針織裙 女"
     },
     {
-      "key": "set-w",
-      "name": "兩件式",
-      "keyword": "兩件式 女"
+      "key": "long-coat",
+      "name": "長版外套",
+      "keyword": "長版外套 女"
     },
     {
-      "key": "hoodie-w",
-      "name": "連帽",
-      "keyword": "連帽 女"
+      "key": "puffer-long",
+      "name": "長版羽絨",
+      "keyword": "長版 羽絨外套 女"
     },
     {
-      "key": "vest-w",
-      "name": "背心外套",
-      "keyword": "背心 外套 女"
+      "key": "wide-jeans",
+      "name": "寬褲牛仔",
+      "keyword": "牛仔寬褲 女"
     },
     {
-      "key": "shoes-w",
-      "name": "鞋",
-      "keyword": "鞋 女 冬"
+      "key": "tote",
+      "name": "托特包",
+      "keyword": "托特包 女"
     },
     {
-      "key": "boots-w",
-      "name": "靴",
-      "keyword": "靴子 女"
+      "key": "backpack",
+      "name": "後背包",
+      "keyword": "後背包 女"
     },
     {
-      "key": "bag-w",
-      "name": "包",
-      "keyword": "包包 女 肩背"
+      "key": "slippers",
+      "name": "拖鞋",
+      "keyword": "毛毛拖鞋 女"
     },
     {
-      "key": "hat-w",
-      "name": "帽",
-      "keyword": "帽子 女 冬"
+      "key": "loafers",
+      "name": "樂福鞋",
+      "keyword": "樂福鞋 女"
     },
     {
-      "key": "gloves-w",
-      "name": "手套",
-      "keyword": "手套 女"
+      "key": "knit-set2",
+      "name": "針織兩件式",
+      "keyword": "針織 兩件式 女"
     },
     {
-      "key": "socks-w",
-      "name": "襪子",
-      "keyword": "襪子 女 冬"
-    },
-    {
-      "key": "pajama-w",
-      "name": "睡衣",
-      "keyword": "睡衣 女 冬"
-    },
-    {
-      "key": "inner-w",
-      "name": "內搭",
-      "keyword": "內搭 女 冬"
-    },
-    {
-      "key": "legging-w",
-      "name": "內搭褲",
-      "keyword": "內搭褲 女"
-    },
-    {
-      "key": "shirt-w",
-      "name": "襯衫",
-      "keyword": "襯衫 女"
+      "key": "sweatpants",
+      "name": "運動褲",
+      "keyword": "運動褲 女 刷毛"
     }
   ]
 }
