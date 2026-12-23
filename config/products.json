@@ -21,129 +21,114 @@
   ],
   "categories": [
     {
-      "key": "date-dress",
-      "name": "約會洋裝",
-      "keyword": "約會 洋裝 女"
+      "key": "red-sweater",
+      "name": "紅色毛衣",
+      "keyword": "紅色 毛衣 女 新年"
     },
     {
-      "key": "floral-dress",
-      "name": "碎花洋裝",
-      "keyword": "碎花洋裝 長袖"
+      "key": "red-dress",
+      "name": "紅色洋裝",
+      "keyword": "紅色 洋裝 女 長袖"
     },
     {
-      "key": "bodycon-knit",
-      "name": "修身針織洋裝",
-      "keyword": "針織洋裝 修身 長袖"
+      "key": "red-knit",
+      "name": "紅色針織",
+      "keyword": "紅色 針織上衣 女"
     },
     {
-      "key": "lace-top",
-      "name": "蕾絲上衣",
-      "keyword": "蕾絲上衣 女"
+      "key": "wool-coat2",
+      "name": "大衣",
+      "keyword": "大衣 女 長版"
     },
     {
-      "key": "chiffon-blouse",
-      "name": "雪紡襯衫",
-      "keyword": "雪紡襯衫 女"
+      "key": "short-coat",
+      "name": "短大衣",
+      "keyword": "短大衣 女"
     },
     {
-      "key": "french-dress",
-      "name": "法式洋裝",
-      "keyword": "法式洋裝 女"
+      "key": "puffer-coat",
+      "name": "羽絨棉服",
+      "keyword": "棉服 女 冬"
     },
     {
-      "key": "tweed-jacket",
-      "name": "小香風外套",
-      "keyword": "小香風外套 女"
+      "key": "knit-dress2",
+      "name": "毛衣洋裝",
+      "keyword": "毛衣 洋裝 女"
     },
     {
-      "key": "shirt-dress",
-      "name": "襯衫洋裝",
-      "keyword": "襯衫洋裝 女"
+      "key": "turtleneck2",
+      "name": "高領上衣",
+      "keyword": "高領 上衣 女 冬"
     },
     {
-      "key": "mary-jane",
-      "name": "瑪麗珍鞋",
-      "keyword": "瑪麗珍鞋 女"
+      "key": "knit-cardigan",
+      "name": "針織開衫",
+      "keyword": "針織開衫 女"
     },
     {
-      "key": "trench",
-      "name": "風衣",
-      "keyword": "風衣外套 女"
+      "key": "fleece-top",
+      "name": "刷毛上衣",
+      "keyword": "刷毛 上衣 女"
     },
     {
-      "key": "denim-jacket",
-      "name": "牛仔外套",
-      "keyword": "牛仔外套 女"
+      "key": "corduroy",
+      "name": "燈芯絨",
+      "keyword": "燈芯絨 女 外套"
     },
     {
-      "key": "thin-cardigan",
-      "name": "薄針織外套",
-      "keyword": "針織外套 女 薄款"
+      "key": "wide-pants",
+      "name": "寬褲",
+      "keyword": "寬褲 女 冬"
     },
     {
-      "key": "stripe-tee",
-      "name": "條紋長袖上衣",
-      "keyword": "條紋 長袖上衣 女"
+      "key": "skirt-long",
+      "name": "長裙",
+      "keyword": "長裙 女 冬"
     },
     {
-      "key": "pleated-long",
-      "name": "百褶長裙",
-      "keyword": "百褶長裙 女"
+      "key": "denim",
+      "name": "牛仔褲",
+      "keyword": "牛仔褲 女 高腰"
     },
     {
-      "key": "denim-long-skirt",
-      "name": "牛仔長裙",
-      "keyword": "牛仔長裙 女"
+      "key": "flare-pants",
+      "name": "喇叭褲",
+      "keyword": "喇叭褲 女"
     },
     {
-      "key": "utility-jacket",
-      "name": "工裝外套",
-      "keyword": "工裝外套 女"
+      "key": "set",
+      "name": "套裝",
+      "keyword": "套裝 女 冬"
     },
     {
-      "key": "track-jacket",
-      "name": "運動外套",
-      "keyword": "運動外套 女"
+      "key": "vest",
+      "name": "背心",
+      "keyword": "針織背心 女"
     },
     {
-      "key": "loose-shirt",
-      "name": "寬鬆襯衫",
-      "keyword": "襯衫 女 寬鬆 長袖"
+      "key": "shirt",
+      "name": "襯衫",
+      "keyword": "襯衫 女 長袖"
     },
     {
-      "key": "a-skirt",
-      "name": "A字半身裙",
-      "keyword": "半身裙 A字 女"
+      "key": "hoodie",
+      "name": "帽T",
+      "keyword": "帽T 女"
     },
     {
-      "key": "jogger",
-      "name": "束口褲",
-      "keyword": "束口褲 女"
+      "key": "sweatshirt",
+      "name": "大學T",
+      "keyword": "大學T 女 寬鬆"
     },
     {
-      "key": "mom-jeans",
-      "name": "老爹褲",
-      "keyword": "老爹褲 女 牛仔"
+      "key": "jacket",
+      "name": "夾克",
+      "keyword": "夾克 女"
     },
     {
-      "key": "crop-sweater",
-      "name": "短版毛衣",
-      "keyword": "短版毛衣 女"
-    },
-    {
-      "key": "v-cardigan",
-      "name": "V領開衫",
-      "keyword": "V領 針織開衫 女"
-    },
-    {
-      "key": "puff-blouse",
-      "name": "泡泡袖上衣",
-      "keyword": "泡泡袖上衣 女"
-    },
-    {
-      "key": "knit-pants",
-      "name": "針織褲",
-      "keyword": "針織 寬褲 女"
+      "key": "blouse",
+      "name": "上衣",
+      "keyword": "長袖上衣 女"
     }
   ]
 }
