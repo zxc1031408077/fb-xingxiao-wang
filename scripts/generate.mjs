@@ -58,10 +58,12 @@ async function leo(method, path, body, headers = {}) {
 try {
   const job = cfg.jobs.find((j) => j.key === JOB);
   if (!job) throw new Error('unknown job');
-  if (!/^\d+$/.test(ITEM_ID ?? '')) throw new Error('ITEM_ID must be a Shopee item number');
+  // job.raw：不帶商品、不放人物（例如純貓咪影片），提示詞只用 scene + rules
+  if (!job.raw && !/^\d+$/.test(ITEM_ID ?? '')) throw new Error('ITEM_ID must be a Shopee item number');
   if (!LEO_BASE || !LEO_KEY) throw new Error('missing LEO_API_URL or LEO_PROXY_API_KEY');
 
   // 1. 商品與分潤連結
+  if (!job.raw) {
   const shopee = shopeeClient({ appId: process.env.SHOPEE_APP_ID, secret: process.env.SHOPEE_SECRET });
   const p = await shopee.getById(ITEM_ID);
   if (!p?.productLink) throw new Error('product not found');
@@ -69,9 +71,10 @@ try {
   const link = await shopee.shortLink(p.productLink, pcfg.subId);
   out.product = { title: p.productName, price, commissionRate: p.commissionRate, affiliateLink: link };
   out.postText = job.post.replace('{price}', String(price)).replace('{link}', link);
+  } else out.postText = job.post || '';
 
   // 2. 建立影片任務（同樣內容用同一個冪等鍵，重跑不會重複生成）
-  const prompt = `${CHARACTER || cfg.character} ${SAFETY} ${job.scene} ${job.rules || cfg.rules}`.slice(0, 2000);
+  const prompt = (job.raw ? `${job.scene} ${job.rules}` : `${CHARACTER || cfg.character} ${SAFETY} ${job.scene} ${job.rules || cfg.rules}`).slice(0, 2000);
   const V = { ...cfg.video, ...(job.video || {}) };
   const input = { prompt, duration: V.duration, resolution: V.resolution, quality: V.quality, aspect_ratio: V.aspect_ratio };
   let mode = 'text-to-video';
