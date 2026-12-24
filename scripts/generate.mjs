@@ -79,7 +79,7 @@ try {
   const isWan = /^wan/i.test(V.model);
   const input = { prompt: isWan ? prompt.slice(0, 1500) : prompt, duration: V.duration, resolution: V.resolution, aspect_ratio: V.aspect_ratio };
   if (!isWan && V.quality) input.quality = V.quality;
-  if (job.negative) input.negative_prompt = String(job.negative).slice(0, 500);
+  if (isWan && job.negative) input.negative_prompt = String(job.negative).slice(0, 500);
   let mode = 'text-to-video';
   if (IMAGE_URL) { input.image_url = IMAGE_URL; mode = 'image-to-video'; }
   else if (REFERENCE_URL) { input.reference_image_urls = [REFERENCE_URL]; mode = 'reference-to-video'; }
