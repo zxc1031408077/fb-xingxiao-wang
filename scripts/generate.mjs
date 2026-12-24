@@ -76,7 +76,10 @@ try {
   // 2. 建立影片任務（同樣內容用同一個冪等鍵，重跑不會重複生成）
   const prompt = (job.raw ? `${job.scene} ${job.rules}` : `${CHARACTER || cfg.character} ${SAFETY} ${job.scene} ${job.rules || cfg.rules}`).slice(0, 2000);
   const V = { ...cfg.video, ...(job.video || {}) };
-  const input = { prompt, duration: V.duration, resolution: V.resolution, quality: V.quality, aspect_ratio: V.aspect_ratio };
+  const isWan = /^wan/i.test(V.model);
+  const input = { prompt: isWan ? prompt.slice(0, 1500) : prompt, duration: V.duration, resolution: V.resolution, aspect_ratio: V.aspect_ratio };
+  if (!isWan && V.quality) input.quality = V.quality;
+  if (job.negative) input.negative_prompt = String(job.negative).slice(0, 500);
   let mode = 'text-to-video';
   if (IMAGE_URL) { input.image_url = IMAGE_URL; mode = 'image-to-video'; }
   else if (REFERENCE_URL) { input.reference_image_urls = [REFERENCE_URL]; mode = 'reference-to-video'; }
